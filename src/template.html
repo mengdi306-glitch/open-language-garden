@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语言的花园 · Open Language Garden｜四级 550+ 真题冲刺与英语五维开源自修站</title>
+  <meta name="description" content="免费开源的大学英语四级（CET-4 550+）与听说读写交流五维一体自修工作台：内置6套统考真题原音广播与48篇中英双语听力原文、8篇高分作文陪跑雷达、12篇真题汉译英双版本、9篇中西文化底层逻辑、三色长难句手术刀与FSRS间隔重复闪卡。" />
+  <meta property="og:title" content="语言的花园 · Open Language Garden｜四级 550+ 与英语五维开源工作台" />
+  <meta property="og:description" content="拒绝哑巴应试与机械八股模板！集齐6套四级考场广播原音+48篇双语原文、写作6维阅卷雷达、翻译降维替身、中西文化土壤与跨文化Coffee Chat口语路标词，点开即用。" />
+  <meta property="og:type" content="website" />
+  <style>
+/*__INLINE_CSS__*/
+  </style>
+</head>
+<body>
+  <!-- SVG Paper Grain Filter (Matisse Cut-Outs × MoMA Gallery Linen) -->
+  <svg width="0" height="0" style="position:absolute;">
+    <filter id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.042 0"/>
+    </filter>
+  </svg>
+
+  <div class="app-shell">
+    <!-- ==================== MATISSE MUSEUM HERO ==================== -->
+    <header class="hero-matisse">
+      <svg class="hero-svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice">
+        <path d="M770,-30 C860,45 810,145 920,170 C1030,195 1100,95 1230,140 L1230,-30 Z" fill="#1E3F8F"/>
+        <path d="M880,340 C845,245 935,190 1015,215 C1095,240 1130,165 1230,195 L1230,340 Z" fill="#C85232"/>
+        <path d="M700,275 C675,215 745,175 798,212 C850,248 815,318 745,315 Z" fill="#DDA43E"/>
+        <path d="M995,180 C978,132 1020,98 1046,126 C1065,88 1112,98 1088,144 C1130,138 1138,182 1088,192 C1112,226 1066,248 1040,208 C1008,236 972,208 995,180 Z" fill="#F4EDE0"/>
+        <circle cx="755" cy="72" r="24" fill="#1F6350"/>
+        <rect width="1200" height="320" filter="url(#paper-grain)"/>
+      </svg>
+
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">OPEN-SOURCE ENGLISH &amp; CET-4 550+ ATELIER · MATISSE GALLERY EDITION</div>
+          <h1>语言的花园 · Open Language Garden</h1>
+          <p class="hero-sub">
+            拒绝“哑巴应试”与“千篇一律 AI 八股模板”——以<strong>中西文化与思维逻辑为土壤</strong>，打通<strong>「6套四级统考真题原音+双语原文 · 高分写作陪跑 · 汉译英降维破局 · 听说读写与真实跨文化交流」</strong>五维闭环。纯前端零注册，所有做题笔记自动保存在你的本地浏览器。
+          </p>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn sm primary" onclick="copyShareUrl(this)">🔗 一键复制本站链接分享给同学</button>
+            <button class="btn sm" style="background:rgba(255,255,255,0.88);" onclick="exportStudyBackup()">💾 导出我的本地学习记录</button>
+          </div>
+        </div>
+
+        <div class="compass-card">
+          <div class="compass-top">
+            <span class="cet-badge" id="cetCountdown">目标考试倒计时</span>
+            <label style="font-size:12px; opacity:0.9; display:inline-flex; align-items:center; gap:4px;">
+              设考期:
+              <input type="date" class="date-input-clean" id="examDateInput" onchange="updateCustomExamDate(this.value)" />
+            </label>
+          </div>
+          <div style="font-size:13px; margin:8px 0 6px; opacity:0.95;" id="heroMasterySummary">
+            全站学习进度：真题听力 0/150 · 写作沙盘 0/8 · 翻译通关 0/12
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="heroProgressFill" style="width: 8%;"></div>
+          </div>
+          <div class="compass-foot">
+            <span>🎙️ 6套统考广播原音 + 48篇双语原文</span>
+            <span>🔒 100% 本地隐私存储 · 免费开源</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 9-ROOM PUBLIC GALLERY NAVIGATION ==================== -->
+    <nav class="nav-bar">
+      <button class="nav-tab quiz-hot active" data-tab="cet6sets" onclick="switchTab('cet6sets')">🎯 6套四级真题舱 (含双语原文)</button>
+      <button class="nav-tab quiz-hot" data-tab="writecoach" onclick="switchTab('writecoach')">✍️ 四级作文高分馆 (8篇)</button>
+      <button class="nav-tab quiz-hot" data-tab="transhub" onclick="switchTab('transhub')">🏮 四级翻译破局馆 (12篇)</button>
+      <button class="nav-tab" data-tab="culture" onclick="switchTab('culture')"><span class="nav-num">02</span>🌍 文化与思想土壤 (9篇)</button>
+      <button class="nav-tab" data-tab="listen" onclick="switchTab('listen')"><span class="nav-num">03</span>🎧 听 · 磨耳精听室</button>
+      <button class="nav-tab" data-tab="speak" onclick="switchTab('speak')"><span class="nav-num">04</span>🗣️ 说 · 开口口播室</button>
+      <button class="nav-tab" data-tab="read" onclick="switchTab('read')"><span class="nav-num">05</span>📖 读 · 解构精读台</button>
+      <button class="nav-tab" data-tab="write" onclick="switchTab('write')"><span class="nav-num">06</span>💬 排雷 &amp; Coffee Chat</button>
+      <button class="nav-tab" data-tab="garden" onclick="switchTab('garden')"><span class="nav-num">07</span>🌱 FSRS 闪卡 &amp; 随身小卡</button>
+    </nav>
+
+    <!-- ==================== ROOM 01: 6 REAL CET-4 EXAMS & BILINGUAL TRANSCRIPTS ==================== -->
+    <main class="view-pane active" id="view-cet6sets">
+      <div class="card" style="margin-bottom:18px; background:#FCF8F0; border-color:#DFCEA8;">
+        <div class="sec-title terra">
+          <span>🧠 550+ 逆向破局方法论（专治：听力记不住匹配不上 · 阅读抓不准结构 · 写作套模板低分）</span>
+          <span class="pill terra">点开即查 · 18天三阶通用冲刺路线</span>
+        </div>
+
+        <details class="quiz" open style="margin-top:10px;">
+          <summary>🎧 痛点一破局｜为什么你“听得清单词，却记不住原文、选不对答案”？（三文体听音雷达 + 16组真题同义替换表）</summary>
+          <div class="ans">
+            <p style="font-size:13.8px; color:var(--ink-soft);">
+              <strong>核心诊断：</strong>很多同学试图在放音时把整句英文逐字心译成中文，结果第 3 句一出来第 1 句就忘光了！四级听力从不考全文背诵，只考<strong>「放音前 15 秒预判选项谓宾差异 + 放音时抓信号词与同义改写」</strong>：
+            </p>
+            <div class="grid-3" style="margin-top:8px; margin-bottom:10px;">
+              <div class="card-linen">
+                <strong style="color:var(--terra);">① News Report 新闻怎么听？</strong>
+                <p style="font-size:13px; color:var(--ink-soft);"><strong>前两句导语（Lead）必出第 1 题！</strong>灾难事故抓原因与停摆结果（<code>suspend ↔ halt</code>）；科研调查抓 <code>surprised / revealed</code> 结论及比例概括（<code>70% ↔ majority</code>）。</p>
+              </div>
+              <div class="card-linen">
+                <strong style="color:var(--klein);">② Conversation 长对话怎么听？</strong>
+                <p style="font-size:13px; color:var(--ink-soft);"><strong>抓回合交锋与转折拍板词！</strong>前两回合定场景，听到一模一样的原词先别急选，等对方说出 <code>Well / However / But / Actually</code> 后的<strong>真正原因或最终决定</strong>！</p>
+              </div>
+              <div class="card-linen">
+                <strong style="color:var(--forest);">③ Passage 短文理解怎么听？</strong>
+                <p style="font-size:13px; color:var(--ink-soft);"><strong>严格顺序原则 + 词性转换！</strong>首句定主题，中间竖耳抓<strong>因果（lead to / stem from）、转折（yet / instead）、实验结论</strong>，把听到的具体动作映射为选项里的概括短语。</p>
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr><th style="width:15%;">真题来源</th><th style="width:33%;">耳机里听到的考场原音（点 🔊 熟耳）</th><th style="width:28%;">卷面正确选项的同义改写</th><th>考场秒选反射规律</th></tr>
+              </thead>
+              <tbody id="paraphraseTbody"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="quiz" style="margin-top:8px;">
+          <summary>📖 痛点二破局｜阅读理解如何不陷进生词泥潭，30 秒锁定出题结构？</summary>
+          <div class="ans">
+            <div class="grid-equal" style="margin-bottom:0;">
+              <div class="card-linen">
+                <strong style="color:var(--klein);">长篇匹配（Section B · 10题限时 12 分钟）：“不读全文双锚点法”</strong>
+                <p style="font-size:13.2px; color:var(--ink-soft);">切忌从头通读 12 段原文！先读 10 个题干，每题圈出<strong>「1 个硬定位词（数字/大写专名/连字符词） + 1 个核心谓宾意义」</strong>，回原文扫各段<strong>首句、二句、尾句</strong>，一旦某段同时命中两处同义改写立即秒选！</p>
+              </div>
+              <div class="card-linen">
+                <strong style="color:var(--forest);">仔细阅读（Section C · 每题高达 14.2 分！）：“四大黄金段落骨架”</strong>
+                <p style="font-size:13.2px; color:var(--ink-soft);">
+                  ① <strong>迷思转折型</strong>：<code>Conventional wisdom / Many assume...</code> 只是靶子，答案必在 <strong><code>Yet / However / Rather than</code></strong> 之后！<br>
+                  ② <strong>实验结论型</strong>：跳过样本过程，直扑 <strong><code>revealed / indicated / warned that</code></strong>！<br>
+                  ③ <strong>让步主句型</strong>：<code>Despite / While A, B</code> —— 考题永远考主句 <code>B</code>！<br>
+                  ④ <strong>冒号破折号解释型</strong>：生词难句看不懂？直接看冒号 <code>:</code> 或破折号 <code>—</code> 后的通俗重述！
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="quiz" style="margin-top:8px;">
+          <summary>🗓️ 痛点三破局｜18 天三阶 550+ 通用冲刺作息表（每天 50–60 分钟科学切片）</summary>
+          <div class="ans">
+            <table>
+              <thead>
+                <tr><th style="width:22%;">冲刺阶段</th><th style="width:24%;">核心目标</th><th style="width:27%;">📥 输入准备 (Input)</th><th>📤 实战输出 (Output)</th></tr>
+              </thead>
+              <tbody id="plannerCalTbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- 6 Real Past Exam Switcher -->
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <strong style="font-family:var(--serif); font-size:19px;">📚 2022–2024 跨年度 6 套全国四级统考真题全功能训练台</strong>
+            <span class="pill forest" style="margin-left:6px;">🎙️ 150 道考场原音听力 + 48 篇完整中英双语原文</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span style="font-size:12px; color:var(--ink-faint);">词句朗读人声：</span>
+            <select class="voice-select" id="humanVoiceSelectTop" onchange="selectHumanVoice(this.value)"></select>
+            <button class="btn sm primary" data-lang="en-US" onclick="setVoiceOpt('en-US', null)">🇺🇸 美音</button>
+            <button class="btn sm" data-lang="en-GB" onclick="setVoiceOpt('en-GB', null)">🇬🇧 英音</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="examSetTabs"></div>
+      </div>
+
+      <div id="examSetStage"></div>
+    </main>
+
+    <!-- ==================== ROOM 02: CET-4 HIGH-SCORE WRITING COACH (8 PROMPTS) ==================== -->
+    <main class="view-pane" id="view-writecoach">
+      <div class="card" style="margin-bottom:18px; background:#FCF8F0; border-color:#DFCEA8;">
+        <div class="sec-title terra">
+          <span>✍️ 四级作文 14+ 高分自助陪跑馆（四大通杀母题骨架 × 8组换血练习 × 8大真题智能阅卷舱）</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span class="pill terra">告别 Nowadays / In my opinion 八股模板</span>
+            <button class="btn sm primary" data-lang="en-US" onclick="setVoiceOpt('en-US', null)">🇺🇸 美音</button>
+            <button class="btn sm" data-lang="en-GB" onclick="setVoiceOpt('en-GB', null)">🇬🇧 英音</button>
+          </div>
+        </div>
+        <p style="font-size:14.4px; color:var(--ink-soft);">
+          为什么背网传万能模板只能拿 9–10 分，而高分卷能拿 <strong>14–14.5 分</strong>？秘诀在于<strong>「外刊无灵主语破题 + 正反具体机制咬合 + 零低级语法硬伤」</strong>。按下方三步闭环训练：<strong>① 掌握四大母题 7 句骨架 ➔ ② 亲手改写 8 句口水词 ➔ ③ 25 分钟限时盲写并用 6 维阅卷雷达自检升档！</strong>
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title">
+          <span>第一战｜通杀 95% 四级真题的「四大黄金母题 · 7句积木母本」（点 🔊 跟读培养语感）</span>
+          <span class="pill klein">每篇 3 段 7 句 · 替换 [方括号主题词] 即可成文</span>
+        </div>
+        <div class="grid-equal" id="wcArchetypeGrid" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title forest">
+          <span>第二战｜考场「平庸口水句 ➔ 14.5分高阶句」亲手换血台（8 大高频句型 · 先试改再翻底牌）</span>
+          <span class="pill forest">专治一动笔就退回初中词汇</span>
+        </div>
+        <div class="grid-equal" id="wcMakeoverGrid" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title ochre">
+          <span>第三战｜8 大真题/热点 25 分钟限时盲写舱 &amp; 6 维智能阅卷雷达（覆盖议论文 · 投稿 · 争议 · 书信）</span>
+          <span class="pill ochre" id="wcMasteryPill">已完成写作自检 0 / 8 篇</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;" id="wcPromptTabs"></div>
+        <div id="wcSandboxStage"></div>
+      </div>
+    </main>
+
+    <!-- ==================== ROOM 03: CET-4 TRANSLATION BREAKTHROUGH HUB (12 PASSAGES) ==================== -->
+    <main class="view-pane" id="view-transhub">
+      <div class="card" style="margin-bottom:18px; background:#FCF8F0; border-color:#DFCEA8;">
+        <div class="sec-title terra">
+          <span>🏮 四级汉译英重装破局馆（20组大白话救命替身 + 6大断句公式 + 12篇真题双阶精练）</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span class="pill terra">不会生僻大词照样稳拿 13.5–14.5 分！</span>
+            <button class="btn sm primary" data-lang="en-US" onclick="setVoiceOpt('en-US', null)">🇺🇸 美音</button>
+            <button class="btn sm" data-lang="en-GB" onclick="setVoiceOpt('en-GB', null)">🇬🇧 英音</button>
+          </div>
+        </div>
+        <p style="font-size:14.4px; color:var(--ink-soft);">
+          四级翻译最冤的丢分只有两件事：<strong>① 看到中文四字成语脑子空白不敢动笔；② 一句话写三四个动词全用逗号连成语法事故（Comma Splice）</strong>。本馆精选<strong>12 篇极具代表性的统考真题与核心母题（City Walk、冰雪游、民营经济、新能源车、莫高窟、高铁、茶文化、餐桌礼仪、福字、节气等）</strong>，每篇均配<strong>「稳妥大白话满分版」与「外刊高阶惊艳版」</strong>！
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title">
+          <span>第一击｜考场救命「生僻词大白话降维替身术」（20 组真题实测：换个简单说法照样满分！）</span>
+          <span class="pill klein">1 分钟治好卡壳焦虑</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:23%;">卷面看似吓人的中文词</th>
+              <th style="width:22%;">高阶词（会写锦上添花）</th>
+              <th style="width:37%;">✅ 零门槛满分大白话替身（点 🔊 熟耳）</th>
+              <th>真题/母题来源</th>
+            </tr>
+          </thead>
+          <tbody id="transRescueTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title forest">
+          <span>第二击｜从 9 分中式流水句 ➔ 14.5 分地道英文「6 大万能断句公式」</span>
+          <span class="pill forest">专治一逗到底连动句</span>
+        </div>
+        <div class="grid-equal" id="transFormulaGrid" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title ochre">
+          <span>第三击｜12 篇全国统考真题 &amp; 核心母题汉译英精练台（附 5 维采分雷达 + 双阶参考译文）</span>
+          <span class="pill ochre" id="transMasteryPill">已精练自检 0 / 12 篇</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button class="btn sm primary" data-tr-cat="all" onclick="filterTransPassages('all', this)">全部篇目 (12篇)</button>
+          <button class="btn sm" data-tr-cat="trend" onclick="filterTransPassages('trend', this)">🔥 青年新文旅 (City Walk / 冰雪游)</button>
+          <button class="btn sm" data-tr-cat="tech" onclick="filterTransPassages('tech', this)">🚀 经济与大国基建 (民企 / 新能源 / 莫高窟 / 高铁)</button>
+          <button class="btn sm" data-tr-cat="culture" onclick="filterTransPassages('culture', this)">🏮 礼俗节气与非遗 (餐桌 / 尊师 / 福字 / 立春 / 茶道)</button>
+          <button class="btn sm" data-tr-cat="society" onclick="filterTransPassages('society', this)">🎓 教育民生变迁 (高教发展)</button>
+        </div>
+        <div id="transPassagesStage"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">
+          <span>第四击｜高危热点词块速记锦囊（写译两用 · 点 🔊 直接磨耳背熟）</span>
+          <span class="pill klein">AI 辅助学习 · 绿能出海 · 文博文旅</span>
+        </div>
+        <div class="grid-3" id="hotPredictGrid" style="margin-bottom:0;"></div>
+      </div>
+    </main>
+
+    <!-- ==================== ROOM 04 (02): CULTURE & INTELLECTUAL SOIL (9 ESSAYS) ==================== -->
+    <main class="view-pane" id="view-culture">
+      <div class="card" style="margin-bottom:18px; background:#F2F7F4; border-color:#C2DCD0;">
+        <div class="sec-title forest">
+          <span>🌍 02 文化与思想土壤 · 为什么懂一点英美修辞史与中西哲学，学英语会突然开窍？</span>
+          <span class="pill forest">Culture as Soil · 9 篇底层认知随笔</span>
+        </div>
+        <p style="font-size:14.4px; color:var(--ink-soft);">
+          孤立背几千个单词就像抓一把没有根的沙子；一旦看懂<strong>南北战争电报如何塑造新闻听力导语、盎格鲁-撒克逊实证传统为何偏爱留余地语言（Hedging）、英汉“树状形合 vs 竹节意合”为何导致翻译病句、以及芒格逆向思维与项飙“附近”如何拔高议论文立意</strong>，听说读写会瞬间长在同一套根系上！
+        </p>
+      </div>
+
+      <div class="grid-3" id="cultureEssaysGrid"></div>
+    </main>
+
+    <!-- ==================== ROOM 05 (03): LISTENING DICTATION STUDIO (8 DRILLS) ==================== -->
+    <main class="view-pane" id="view-listen">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title">
+          <span>🎧 03 听 · 磨耳精听室｜4 段四级考场广播原音 + 4 段美/英播音主题听写（专攻连读吞音）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button class="btn sm" data-rate="0.85" onclick="setVoiceOpt(null, 0.85)">0.85x 慢速拆音</button>
+            <button class="btn sm primary" data-rate="1" onclick="setVoiceOpt(null, 1.0)">1.0x 考场原速</button>
+            <button class="btn sm" data-rate="1.15" onclick="setVoiceOpt(null, 1.15)">1.15x 进阶磨耳</button>
+          </div>
+        </div>
+        <p style="font-size:14px; color:var(--ink-soft);">
+          前 4 篇直接截取自<strong>全国四级统考真实广播原音（保留真实播音员连读、失去爆破与语流节奏）</strong>，后 4 篇围绕<strong>城市化、敦煌遗产、民营经济与社会思辨</strong>串联高价值词群。先盲听两遍在空格内敲入听到的单词，再点击核对查看连读拆解：
+        </p>
+      </div>
+
+      <div id="listeningContainer"></div>
+    </main>
+
+    <!-- ==================== ROOM 06 (04): SPEAKING & VLOG STUDIO ==================== -->
+    <main class="view-pane" id="view-speak">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title terra">
+          <span>第一关｜12 组四级与日常口语「头号静音字母 · 重音变义 · 形近双胞胎」脱敏靶场</span>
+          <span class="pill terra">读准才能秒听懂！</span>
+        </div>
+        <div class="grid-equal" id="pronGrid" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title">
+          <span>第二关｜6 张「Shadowing 影子跟读节奏卡」（标注意群停顿 <code>/</code> · 重读 <code>●</code> · 语调 <code>↗↘</code>）</span>
+          <span class="pill klein">英语是重音计时语言：实词重砸，虚词轻滑</span>
+        </div>
+        <div class="grid-equal" id="shadowingGrid" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title forest">
+          <span>第三关｜45 秒「观点型英文口播 / 校园口试」开口练兵场（5 大热门话题任选）</span>
+          <button class="btn primary" id="micBtn" onclick="toggleMic()">🎙️ 点击麦克风实时语音转英文</button>
+        </div>
+        <div class="topic-pill-bar" id="vlogTopicTabs"></div>
+        <div id="vlogScaffoldWrap"></div>
+        <div id="micStatus" style="font-size:12.5px; color:var(--klein); margin:6px 0;">💡 支持 Chrome / Edge 浏览器麦克风实时语音识别转文字，也可直接在下方文本框手敲你的 3 句口播草稿：</div>
+        <textarea class="try-input tall" id="spokenBox" data-key="open_vlog_pitch" placeholder="点击上方麦克风开口说，或在此输入你的 3 句英文口语表达（下方实时点亮你成功用上的地道语块）..."></textarea>
+        <div style="font-size:12px; color:var(--ink-faint); margin-top:3px;" id="st_open_vlog_pitch">未作答</div>
+        <div style="margin-top:8px;" id="chunkHits"></div>
+      </div>
+    </main>
+
+    <!-- ==================== ROOM 07 (05): READING SCALPEL LAB ==================== -->
+    <main class="view-pane" id="view-read">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title">
+          <span>🔬 第一关｜外刊与四级核心长难句「三色手术刀透镜」（3 大母题篇章自由切换）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn sm primary" onclick="toggleLens('lens-core', this)">🔵 主干与从句骨架</button>
+            <button class="btn sm primary" onclick="toggleLens('lens-att', this)">🟠 转折与审慎态度词</button>
+            <button class="btn sm primary" onclick="toggleLens('lens-chunk', this)">🟢 可迁移高分语块</button>
+          </div>
+        </div>
+        <div class="topic-pill-bar" id="lensPassageTabs"></div>
+        <div id="lensPassageStage"></div>
+      </div>
+
+      <div class="grid-equal">
+        <div class="card">
+          <div class="sec-title terra">
+            <span>⚡ 第二关｜写作与阅读长难句「8 大核心语法铁律」快刀闯关</span>
+            <span class="pill terra">介词+whom · 分词逻辑主语 · 倒装 · 单三</span>
+          </div>
+          <p style="font-size:13.6px; color:var(--ink-soft); margin-bottom:10px;">这 8 道题浓缩了四级写作扣分率最高、仔细阅读长难句最常卡壳的语法关节，即点即判：</p>
+          <div id="whomQuizWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title ochre"><span>📖 第三关｜四级仔细阅读「作者态度题」&amp;「论据作用题」速查双词典</span></div>
+          <table>
+            <tr><th style="width:50%;">✅ 态度题高频正确词</th><th>❌ 态度题万年陪跑干扰词</th></tr>
+            <tr>
+              <td>
+                <code>skeptical / dubious</code>（质疑的）<br>
+                <code>cautious / prudent</code>（审慎客观的）<br>
+                <code>objective / impartial</code>（客观公正的）<br>
+                <code>approving / supportive</code>（赞同肯定的）<br>
+                <code>concerned / apprehensive</code>（忧虑关切的）
+              </td>
+              <td>
+                <code>indifferent / unconcerned</code>（漠不关心·必错）<br>
+                <code>arbitrary / subjective</code>（武断主观·必错）<br>
+                <code>ambiguous / vague</code>（模棱两可·常错）<br>
+                <code>indulgent / permissive</code>（放任纵容·常错）<br>
+                <code>contemptuous / hostile</code>（轻蔑敌视·极端慎选）
+              </td>
+            </tr>
+          </table>
+          <table style="margin-top:12px;">
+            <tr><th style="width:36%;">论据类型术语</th><th>考场识别信号与修辞功能</th></tr>
+            <tr><td><code>personal anecdote</code>（个人轶事）</td><td>首段出现第一人称亲历小故事，用于生动引出全文核心议题</td></tr>
+            <tr><td><code>hypothetical scenario</code>（假设推演）</td><td>出现 <em>Imagine... / Suppose... / What if...</em> 启发读者设身处地思考</td></tr>
+            <tr><td><code>stark contrast</code>（鲜明对比）</td><td>搭配 <code>Unlike / By contrast / Whereas</code> 突显新旧或正反方案优劣</td></tr>
+            <tr><td><code>empirical / statistical data</code></td><td>引用调查百分比、对照组实验结果，为论点提供客观实证支撑</td></tr>
+            <tr><td><code>appeal to authority</code>（权威引证）</td><td>引用知名大学学者或机构报告，增强论述可信度</td></tr>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== ROOM 08 (06): CHINGLISH REHAB & COFFEE CHAT COMMUNICATION ==================== -->
+    <main class="view-pane" id="view-write">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title terra">
+          <span>🧬 第一关｜中国大学生「10 大高频中式英语与低级失分基因」排雷图鉴</span>
+          <span class="pill terra">考前扫一遍 · 至少挽回 20 分隐形扣分</span>
+        </div>
+        <div class="grid-equal" id="errorDnaWrap" style="margin-bottom:0; margin-top:10px;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title forest">
+          <span>🌍 第二关｜跨文化语域转换器（Register Shifting）：四级考场书面语 vs. 外国友人自然口语</span>
+          <span class="pill forest">写卷子庄重得体 · 聊口语松弛鲜活</span>
+        </div>
+        <p style="font-size:13.8px; color:var(--ink-soft);">
+          真正高段位的英语使用者懂得<strong>看场合切换语域</strong>：左列用于四级作文、汉译英与学术邮件稳拿高分；右列用于国际交流、英文播客与 Coffee Chat 瞬间拉近距离。
+        </p>
+        <table>
+          <thead>
+            <tr><th style="width:15%;">表达意图</th><th style="width:31%;">🎯 四级考场 / 正式议论文写法</th><th style="width:31%;">💬 真实母语者 Coffee Chat 说法</th><th>💡 语域差异与文化贴士</th></tr>
+          </thead>
+          <tbody id="registerTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Spoken Cohesive Devices (Coffee Chat Signposting) -->
+      <div class="card" style="margin-bottom:18px; background:#FCF8F0; border-color:#DFCEA8;">
+        <div class="sec-title">
+          <span>☕ 第三关｜告别「背课文腔」：书面八股连接词 ❌ vs. 母语对谈自然路标词 ✅</span>
+          <span class="pill klein">Spoken Cohesive Devices</span>
+        </div>
+        <p style="font-size:14px; color:var(--ink-soft); margin-bottom:10px;">
+          阅读有自然段缩进，但<strong>口语没有空行——听者全靠你嘴里的「路标词（Signposting）」来跟上你的转折与重点</strong>：
+        </p>
+        <table>
+          <thead>
+            <tr><th style="width:24%;">❌ 口语里生硬像念稿的词</th><th style="width:36%;">✅ Coffee Chat 自然路标词（点 🔊 跟读）</th><th>💡 为什么听感天差地别？</th></tr>
+          </thead>
+          <tbody id="cohesivePairTbody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-bottom:18px;" id="cohesiveEarMap"></div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="sec-title ochre">
+          <span>🧵 第四关｜「碎句穿针」互动沙盘（3 大跨文化真实对话场景）</span>
+          <span class="pill ochre">点选路标胶囊 A–D 填入空格 → 一键批改整段跟读</span>
+        </div>
+        <div id="cohesiveNeedleWrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title forest">
+          <span>🎙️ 第五关｜1 分钟自由 Coffee Chat 开麦练兵场（实时检测口语路标词命中）</span>
+          <button class="btn primary" id="cohMicBtn" onclick="toggleCohesiveMic()">🎙️ 开启麦克风自由对谈</button>
+        </div>
+        <p style="font-size:14.2px;">
+          <strong>模拟破冰题：</strong> 外国同学在咖啡厅问你：<em>“Do you prefer studying alone with AI tools, or discussing ideas face-to-face in a classroom?”</em>（试着在回答里用上至少 <strong>3 个自然路标词</strong>，并在结尾把话筒优雅抛回给对方！）
+        </p>
+        <div id="cohMicStat" style="font-size:12.5px; color:var(--klein); margin:6px 0;">支持麦克风实时语音输入，也可直接在框内打字演练口语逻辑：</div>
+        <textarea class="try-input tall" id="cohSpokenBox" data-key="open_coh_free" placeholder="试试用 Off the top of my head, there are two sides to this... 开场，中间用 That being said 转折，结尾加 how do you see it? ..."></textarea>
+        <div style="font-size:12px; color:var(--ink-faint); margin-top:3px;" id="st_open_coh_free">未作答</div>
+        <div style="margin-top:10px;" id="cohHitBadges"></div>
+      </div>
+    </main>
+
+    <!-- ==================== ROOM 09 (07): FSRS FLASHCARDS & POCKET REVIEW VAULT ==================== -->
+    <main class="view-pane" id="view-garden">
+      <!-- Sub-panel A: FSRS Active Recall Flashcards -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="sec-title forest">
+          <span>🌱 FSRS 间隔重复闪卡馆（42 张高纯度核心语块卡 · 按遗忘曲线智能排期）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button class="btn sm primary" data-fc-tag="all" onclick="setFcFilter('all', this)">全部语块 (42)</button>
+            <button class="btn sm" data-fc-tag="polysemy" onclick="setFcFilter('polysemy', this)">🔮 熟词生义刺客</button>
+            <button class="btn sm" data-fc-tag="phrasal" onclick="setFcFilter('phrasal', this)">🔥 听阅写三栖短语</button>
+            <button class="btn sm" data-fc-tag="writing" onclick="setFcFilter('writing', this)">✍️ 14.5+ 写作句架</button>
+            <button class="btn sm" data-fc-tag="china" onclick="setFcFilter('china', this)">🏮 中国文化与经济</button>
+            <button class="btn sm" data-fc-tag="society" onclick="setFcFilter('society', this)">🌍 外刊社科思辨</button>
+            <button class="btn sm" data-fc-tag="traps" onclick="setFcFilter('traps', this)">🧬 双胞胎与语法排雷</button>
+            <span class="pill forest" id="fcMasteryStat">已掌握 0 / 42</span>
+          </div>
+        </div>
+        <div class="flashcard-stage" id="fcStage" onclick="flipCard()">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-faint);">
+            <span id="fcCounter">卡片 1 / 42</span>
+            <span>👆 点击卡片任意位置翻转核对答案（支持键盘空格翻转）</span>
+          </div>
+          <div>
+            <div class="fc-front" id="fcFront"></div>
+            <div class="fc-back">
+              <div class="fc-chunk" id="fcChunk"></div>
+              <div class="fc-sent en-crisp" id="fcSent"></div>
+              <button class="btn sm primary" style="margin-top:8px;" onclick="speakCurrentCard(event)">🔊 原声朗读语块与例句</button>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;" onclick="event.stopPropagation()">
+            <button class="btn terra" onclick="rateCard('again')">😰 模糊 · 优先重现</button>
+            <button class="btn" onclick="rateCard('good')">🙂 记得 · 常规巩固</button>
+            <button class="btn forest" onclick="rateCard('easy')">🤩 秒答 · 标记已掌握</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel B: Pocket Self-Testing Mini-Cards Vault -->
+      <div class="card" style="margin-bottom:18px; background:#FCF8F0; border-color:#DFCEA8;">
+        <div class="sec-title terra">
+          <span>📇 考前随身复习小卡柜（6句王炸句架 + 8组排雷对决 + 12大熟词生义 + 10组黄金短语）</span>
+          <button class="btn sm terra" id="maskMeaningBtn" onclick="toggleMiniCardMask()">🙈 开启「遮住中文自测模式」（鼠标悬停可单条偷看）</button>
+        </div>
+        <p style="font-size:14px; color:var(--ink-soft);">
+          考前冲刺或日常碎片化 5 分钟最高效的过筛利器：点右上角开启<strong>「遮住中文自测模式」</strong>，凡是反应慢于 2 秒的词条立即点 <code>🔊</code> 出声跟读两遍！
+        </p>
+      </div>
+
+      <div id="miniCardsVaultWrap">
+        <div class="card" style="margin-bottom:18px;">
+          <div class="sec-title">
+            <span>小卡 01｜议论文 6 句考场直接默写的 14.5+ 王炸句架</span>
+            <span class="pill klein">零八股味 · 结构严丝合缝</span>
+          </div>
+          <div id="mcGoldenSentWrap"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div class="sec-title terra">
+            <span>小卡 02｜考场秒扣分排雷对决 · 8 组「一写就扣分 ❌ vs. 高分换血 ✅」</span>
+            <span class="pill terra">清零隐形语法暗钉</span>
+          </div>
+          <div class="grid-equal" id="mcErrorPairGrid" style="margin-bottom:0;"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div class="sec-title forest">
+            <span>小卡 03｜四级阅读 &amp; 15选10 必考「12 大熟词生义刺客」</span>
+            <span class="pill forest">表面都认识 · 考场专考第 2 个意思！</span>
+          </div>
+          <div class="grid-equal" id="mcPolysemyGrid" style="margin-bottom:0;"></div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title ochre">
+            <span>小卡 04｜听·阅·写三栖通杀「10 组黄金动词短语」</span>
+            <span class="pill ochre">听力阅读考同义改写 · 写译用它直接升档</span>
+          </div>
+          <div class="grid-equal" id="mcPhrasalGrid" style="margin-bottom:0;"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-foot">
+      <div>
+        <strong>语言的花园 · Open Language Garden</strong> ｜ 马蒂斯剪纸美术馆主题 · 开源公益英语五维与四级 550+ 自修系统（MIT License）
+      </div>
+      <div style="margin-top:6px; font-size:12px;">
+        无需登录 · 所有做题进度、作文译文草稿与闪卡熟练度均安全存储在您本机浏览器的 <code>localStorage</code> 中 ·
+        <a href="javascript:void(0)" style="color:var(--terra);" onclick="resetAllProgress()">重置本地记录</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+/*__INLINE_OPEN_DATA__*/
+  </script>
+  <script>
+/*__INLINE_CET4_SETS__*/
+  </script>
+  <script>
+/*__INLINE_CET4_TRANS_HUB__*/
+  </script>
+  <script>
+/*__INLINE_CET4_WRITING_COACH__*/
+  </script>
+  <script>
+/*__INLINE_APP__*/
+  </script>
+</body>
+</html>
