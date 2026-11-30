@@ -2,6 +2,8 @@
 
 > **拒绝“哑巴应试”与“机械 AI 八股模板”——以中西文化与思维逻辑为土壤，打通「大学英语四级（CET-4 550+）真题冲刺」与「听说读写 + 跨文化真实交流」的开源自修工作台。**
 
+👉 **在线直达体验（无需下载·点开即用）**：https://mengdi306-glitch.github.io/open-language-garden/
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-1F6350.svg)
 ![Zero-Backend](https://img.shields.io/badge/Architecture-Pure%20Static%20HTML%2FJS-1E3F8F.svg)
 ![Privacy](https://img.shields.io/badge/Privacy-100%25%20LocalStorage-C85232.svg)
